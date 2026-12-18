@@ -279,7 +279,27 @@ footer{max-width:42rem;margin:28px auto 0;padding:18px 0 0;border-top:1px solid 
   .toc a{padding:3px 10px;font-size:.84rem}
   .toc .grp{margin-bottom:7px}
 }
-@media print{.side,.strip,.tabbar,.decks,.fc-row,.fc-row2,.keys,.search,.cta-stack{display:none}.view{display:block}details.fold{display:block}details.fold .a{display:block}}
+/* ---------- studied marks and progress ---------- */
+.studied-row{margin:16px 0 0}
+.studied{font-family:var(--body);font-size:var(--t0);font-weight:600;color:var(--crimson);background:transparent;border:1px solid var(--rule-strong);
+  border-radius:999px;padding:7px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.studied[aria-pressed="true"]{background:var(--known-bg);color:var(--known);border-color:var(--known)}
+@media (prefers-color-scheme:dark){.studied{color:var(--cream)}.studied[aria-pressed="true"]{color:var(--known)}}
+.toc a.done::after,.strip a.done::after{content:" \2713";font-weight:700}
+.prog{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 14px}
+@media (min-width:640px){.prog{grid-template-columns:repeat(3,1fr)}}
+.prog div{background:var(--paper-2);border:1px solid var(--rule);padding:12px 14px}
+.prog b{display:block;font-family:var(--display);font-weight:600;font-size:var(--t3);line-height:1.1;color:var(--crimson)}
+@media (prefers-color-scheme:dark){.prog b{color:var(--cream)}}
+.prog span{display:block;font-size:var(--t0);color:var(--ink-2);margin-top:4px;line-height:1.35}
+.backup{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
+.backup button{font-family:var(--body);font-size:var(--t0);font-weight:600;padding:8px 14px;border:1px solid var(--rule-strong);background:transparent;color:var(--crimson);border-radius:999px;cursor:pointer}
+@media (prefers-color-scheme:dark){.backup button{color:var(--cream)}}
+.bk-text{display:block;width:100%;min-height:64px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.72rem;color:var(--ink);background:var(--paper);
+  border:1px solid var(--rule-strong);border-radius:8px;padding:8px;resize:vertical;white-space:normal}
+.greek i{display:block;font-style:normal;font-size:.72rem;color:var(--ink-2);opacity:.85;margin-top:2px}
+.bk-text.sync-in{min-height:0;height:auto;margin:8px 0 0}
+@media print{.side,.strip,.tabbar,.decks,.fc-row,.fc-row2,.keys,.search,.cta-stack,.studied-row,.backup{display:none}.view{display:block}details.fold{display:block}details.fold .a{display:block}}
 </style>
 </head>
 <body>
@@ -309,13 +329,13 @@ footer{max-width:42rem;margin:28px auto 0;padding:18px 0 0;border-top:1px solid 
       <a href="#province">Western Province</a>
     </div>
     <div class="grp"><p class="grp-name">The Chapter</p>
-      <a href="#chapter">Los Angeles Alumni</a>
+      <a href="#chapter">Los Angeles Alumni</a><a href="#news">Chapter News</a>
     </div>
     <div class="grp"><p class="grp-name">Spring 2027</p>
       <a href="#mta">The MTA</a><a href="#requirements">Requirements</a><a href="#fees">Fees</a><a href="#dates">Dates</a><a href="#packet">Application Packet</a><a href="#aspirants">What to Do</a>
     </div>
     <div class="grp"><p class="grp-name">Study</p>
-      <a href="#greek">Greek Alphabet</a><a href="#cards">Flash Cards</a><a href="practice.html">Practice Test and Drills</a><a href="practice.html#crossword">Crossword</a><a href="practice.html#daily">Daily 10</a><a href="practice.html#listen">Listen (audio)</a><a href="game.html">Diamond Run (3D game)</a>
+      <a href="#greek">Greek Alphabet</a><a href="#cards">Flash Cards</a><a href="practice.html">Practice Test and Drills</a><a href="practice.html#crossword">Crossword</a><a href="practice.html#daily">Daily 10</a><a href="practice.html#listen">Listen (audio)</a><a href="game.html">Diamond Run (3D game)</a><a href="#progress">My Progress</a>
     </div>
   </nav>
 
@@ -326,7 +346,7 @@ footer{max-width:42rem;margin:28px auto 0;padding:18px 0 0;border-top:1px solid 
 </aside>
 
 <nav class="strip" id="strip" aria-label="Sections">
-  <a href="#history">History</a><a href="#founders">Founders</a><a href="#purpose">Purpose</a><a href="#objectives">Objectives</a><a href="#conduct">Intake Policy</a><a href="#governance">Governance</a><a href="#programs">Programs</a><a href="#province">Western Province</a><a href="#chapter">LA Alumni</a><a href="#mta">MTA</a><a href="#requirements">Requirements</a><a href="#fees">Fees</a><a href="#dates">Dates</a><a href="#greek">Greek</a>
+  <a href="#history">History</a><a href="#founders">Founders</a><a href="#purpose">Purpose</a><a href="#objectives">Objectives</a><a href="#conduct">Intake Policy</a><a href="#governance">Governance</a><a href="#programs">Programs</a><a href="#province">Western Province</a><a href="#chapter">LA Alumni</a><a href="#news">News</a><a href="#mta">MTA</a><a href="#requirements">Requirements</a><a href="#fees">Fees</a><a href="#dates">Dates</a><a href="#greek">Greek</a>
 </nav>
 
 <main>
@@ -770,6 +790,43 @@ You will not show as financial until you are financial on all three levels: Gran
   <p class="src">Source: lakappas1938.com (Home, Brief History, Chapter Officers, Kappa League, 2025 Black &amp; White Ball, Dues, General Inquiry); MTA emails; wp1911.com (Who We Are); 87th Annual Black &amp; White Ball souvenir book, November 14, 2026</p>
 </section>
 
+<section class="chapter" id="news">
+  <div class="chapter-head"><h2>Chapter News</h2></div>
+  <p class="quiet">What the chapter has been doing, from its public Facebook page and newsletters. Useful for small talk with members and for knowing which events come back every year.</p>
+  <ul class="timeline">
+    <li><span class="when">January 9, 2027</span><span class="what">J5 116: A Founders&rsquo; Day Celebration<small>3 to 7 PM, Riot House inside the Andaz West Hollywood. Open to the public; tickets on Zeffy</small></span></li>
+    <li class="past"><span class="when">December 12, 2026</span><span class="what">UCLA tribute to Brother Stan Lathan<small>The UCLA Film &amp; Television Archive screened his 1985 film <i>Go Tell It on the Mountain</i>. He is an Emmy, Grammy, Tony and Peabody winner</small></span></li>
+    <li class="past"><span class="when">November 14, 2026</span><span class="what">The 87th Annual Black &amp; White Ball<small>The Ritz-Carlton, Marina del Rey</small></span></li>
+    <li class="past"><span class="when">October 2026</span><span class="what">Legacy Plaza Brick Campaign<small>A $350 engraved brick placed at the Kappa Kastle, for a brother or in his honor</small></span></li>
+    <li class="past"><span class="when">September 26, 2026</span><span class="what">Sickle Cell Blood Drive<small>Kappa Kastle, 8 AM to 2 PM</small></span></li>
+    <li class="past"><span class="when">August 30, 2026</span><span class="what">Annual Jazz &amp; R&amp;B Festival<small>At the Kastle, which was full</small></span></li>
+    <li class="past"><span class="when">August 1, 2026</span><span class="what">Annual Fish Fry<small>Nearly 500 meals served at the Kastle through dine-in, takeout and drive-thru</small></span></li>
+    <li class="past"><span class="when">June 2026</span><span class="what">Disaster recovery with A Sense of Home<small>Brothers helped families hit by the Altadena and Pacific Palisades wildfires</small></span></li>
+    <li class="past"><span class="when">June 15, 2026</span><span class="what">16th Annual Tom Bradley Invitational Golf Tournament<small>Calabasas Country Club, hosted by the Los Angeles Alumni Chapter Foundation</small></span></li>
+    <li class="past"><span class="when">June 2026</span><span class="what">Spring 2026 initiates welcomed to the Bond<small>Two new brothers</small></span></li>
+    <li class="past"><span class="when">May 2026</span><span class="what">Health Symposium with NAMI Urban Los Angeles<small>For Mental Health Awareness Month, organized by Brother Delmont Neal, Chairman of the Senior Kappa Committee</small></span></li>
+    <li class="past"><span class="when">March 2026</span><span class="what">Kappa League March Madness bracket fundraiser<small>$25 a bracket, for scholarships for Leaguers heading to college</small></span></li>
+    <li class="past"><span class="when">February 2026</span><span class="what">Senior Kappa Committee blanket drive<small>New blankets dropped off at the Kastle</small></span></li>
+    <li class="past"><span class="when">January 31, 2026</span><span class="what">Spring 2026 membership informational meeting<small>5 to 7 PM at the Kappa Kastle, for verifiable graduates of accredited four-year colleges and universities. Business attire required</small></span></li>
+    <li class="past"><span class="when">January 3, 2026</span><span class="what">J5 115 at Bahia Hollywood<small>Founders&rsquo; Day brunch and day party</small></span></li>
+  </ul>
+  <details class="fold"><summary>The chapter&rsquo;s year</summary><div class="a">January: the J5 Founders&rsquo; Day celebration, and a free Big Game party at the Kastle.
+Late January: the spring membership informational meeting (2026). Fall 2024&rsquo;s was August 24.
+February and March: the Senior Kappa Committee blanket drive and Kappa League&rsquo;s March Madness fundraiser.
+May: the Health Symposium for Mental Health Awareness Month.
+June: the Tom Bradley Invitational Golf Tournament, the Kappa League picnic and moving-up ceremony, and a blood drive.
+August 1: the Fish Fry. August 8: the chapter&rsquo;s charter anniversary (1938). Late August: the Jazz &amp; R&amp;B Festival.
+September: the Sickle Cell Blood Drive.
+November: the Black &amp; White Ball.
+December: the holiday party and toy drive.</div></details>
+  <details class="fold"><summary>Brothers in the news</summary><div class="a">Marcellus Mayberry (Spring 2022), the MTA Co-Chairman, won the Robert L. Harris Polemarch&rsquo;s Award in March 2025 for outstanding service to the Western Province. The award is named after the 27th Grand Polemarch.
+Mel Bailey, co-founder and CEO of the Mel &amp; KaLori Bailey Foundation, was a 2026 Men In Front Jazz Luncheon honoree for his work in mentorship, scholarships and youth development.
+Rhen Bass, a Diggs Awardee, is the Grand Keeper of Exchequer.
+Mike Pyles received his 50-year pin in February 2025.
+Delmont Neal chairs the Senior Kappa Committee.</div></details>
+  <p class="src">Source: the chapter&rsquo;s Facebook page (LA Nupes), December 2023 to December 2026; chapter newsletters, August to December 2024</p>
+</section>
+
 <section class="chapter" id="mta">
   <div class="chapter-head"><h2>The Membership Training Academy</h2></div>
   <p class="quiet">In the chapter's words</p>
@@ -788,7 +845,14 @@ It covers the 10 Founders and their occupations, the Greek alphabet, and the org
 Know the three levels of the organization: the Grand Chapter (kappaalphapsi1911.com), the Western Province (wp1911.com) and the Los Angeles Alumni Chapter (lakappas1938.com).
 Know the difference between the Founders and charter members.
 The <a href="practice.html#test">Practice page</a> has a full 100-question practice test.</div></details>
-  <p class="src">Source: MTA emails of September 24, September 29 and October 9, 2026; October 14, 2026 touch base (test format)</p>
+  <details class="fold"><summary>From the touch bases (November 25 and December 9)</summary><div class="a">Members vote on who enters the MTA. A yes takes 75% of the members voting.
+Don&rsquo;t run errands or do chores or labor for members outside planned events. It can count as hazing and puts the chapter at risk. If a member asks, check with Mr. Holmes, Mr. Mayberry or Mr. Black first.
+The fee is about $5,100 to $5,200. It is not negotiable and is due within 48 hours of a yes vote.
+Show your name on Zoom exactly as it appears on your application.
+Be authentic and humble. Don&rsquo;t carry yourself like a member before you are one.
+Talk with your spouse or partner about the time commitment before you start.
+The bi-weekly calls are a new step before the official MTA begins.</div></details>
+  <p class="src">Source: MTA emails of September 24, September 29 and October 9, 2026; October 14, November 25 and December 9, 2026 touch bases</p>
 </section>
 
 <section class="chapter" id="requirements">
@@ -812,12 +876,13 @@ Two (2) signed letters from community sponsors on their official letterhead or c
 <section class="chapter" id="fees">
   <div class="chapter-head"><h2>Fees</h2></div>
   <p>Application Fee, Membership Intake Fees, and any Additional Fees will be discussed at the Spring 2027 informational meeting. Date to be announced.</p>
+  <p>What the MTA has said so far: about $5,200 for initial membership, covering the first two years, including a blazer, the official pin and dues at all three levels (October 14). On November 25 they put it at $5,100 to $5,200, not negotiable, due within 48 hours of a yes vote.</p>
   <details class="fold"><summary>The three levels</summary><div class="a">You will not show as financial until you are financial on all three levels: Grand Chapter, Province, and Chapter.
 
 Grand Chapter &ndash; Alumni $200 per year. Fiscal year starts October 1.
 Western Province &ndash; annual dues of $50.00 per member.
 Los Angeles Alumni &ndash; Financial dues are payable at the beginning of each fraternal year (October 1).</div></details>
-  <p class="src">Source: October 9, 2026 email; kappaalphapsi1911.com; wp1911.com; lakappas1938.com</p>
+  <p class="src">Source: October 9, 2026 email; October 14 and November 25, 2026 touch bases; kappaalphapsi1911.com; wp1911.com; lakappas1938.com</p>
 </section>
 
 <section class="chapter" id="dates">
@@ -827,44 +892,48 @@ Los Angeles Alumni &ndash; Financial dues are payable at the beginning of each f
     <li class="past"><span class="when">October 24, 2026</span><span class="what">Ballot party</span></li>
     <li class="past"><span class="when">November 6&ndash;7, 2026</span><span class="what">2026 C. Rodger Wilson Leadership Conference<small>Occidental College, 1600 Campus Rd, Los Angeles, CA 90041. Theme: Leading for Life: Empowering Brothers for Leadership, Life and Legacy</small></span></li>
     <li class="past"><span class="when">November 14, 2026</span><span class="what">The 87th Annual Black &amp; White Ball<small>Hosted by the Upsilon and Los Angeles Alumni Chapters of Kappa Alpha Psi Fraternity, Inc. The Ritz-Carlton, Marina del Rey</small></span></li>
-    <li><span class="when">Early December 2026</span><span class="what">Social gathering for interests<small>Possibly the first weekend of December. Details to come</small></span></li>
+    <li class="past"><span class="when">December 5, 2026</span><span class="what">Meet and greet for interests<small>Seven Nineteen, 5630 W Manchester Ave. Public, not chapter sponsored</small></span></li>
+    <li class="past"><span class="when">December 12, 2026</span><span class="what">Winter Wonderland Comfort &amp; Joy Fair<small>With Drew CDC at Carver Park, 1400 E 118th St. Volunteers started at 8 AM</small></span></li>
+    <li><span class="when">December 23, 2026 and January 6, 2027</span><span class="what">Bi-weekly touch bases<small>7:30 PM on Zoom</small></span></li>
+    <li><span class="when">January 9, 2027</span><span class="what">J5 116: A Founders&rsquo; Day Celebration<small>3 to 7 PM, Riot House inside the Andaz West Hollywood, 8401 Sunset Blvd. Public; tickets on Zeffy</small></span></li>
     <li><span class="when">Spring 2027</span><span class="what">Informational meeting<small>Date to be announced. Application packet due within two weeks</small></span></li>
     <li><span class="when">April 2027</span><span class="what">Western Province Council<small>Oakland, second week of April. Province meetings and the National Convention typically run Tuesday through Sunday. Mandatory for new members</small></span></li>
     <li><span class="when">2027</span><span class="what">88th Grand Chapter Meeting (Conclave)<small>Baltimore</small></span></li>
   </ul>
-  <p class="src">Source: October 9, October 14 and November 11, 2026 (MTA); wp1911.com (C. Rodger Wilson Leadership Conference)</p>
+  <p class="src">Source: October 9, October 14, November 11, November 25 and December 9, 2026 (MTA); chapter emails of December 7, 8 and 16, 2026; wp1911.com (C. Rodger Wilson Leadership Conference)</p>
 </section>
 
 <section class="chapter" id="greek">
   <div class="chapter-head"><h2>The Greek Alphabet</h2></div>
   <div class="greek">
-    <div><b>&Alpha; &alpha;</b><span>Alpha</span></div>
-    <div><b>&Beta; &beta;</b><span>Beta</span></div>
-    <div><b>&Gamma; &gamma;</b><span>Gamma</span></div>
-    <div><b>&Delta; &delta;</b><span>Delta</span></div>
-    <div><b>&Epsilon; &epsilon;</b><span>Epsilon</span></div>
-    <div><b>&Zeta; &zeta;</b><span>Zeta</span></div>
-    <div><b>&Eta; &eta;</b><span>Eta</span></div>
-    <div><b>&Theta; &theta;</b><span>Theta</span></div>
-    <div><b>&Iota; &iota;</b><span>Iota</span></div>
-    <div><b>&Kappa; &kappa;</b><span>Kappa</span></div>
-    <div><b>&Lambda; &lambda;</b><span>Lambda</span></div>
-    <div><b>&Mu; &mu;</b><span>Mu</span></div>
-    <div><b>&Nu; &nu;</b><span>Nu</span></div>
-    <div><b>&Xi; &xi;</b><span>Xi</span></div>
-    <div><b>&Omicron; &omicron;</b><span>Omicron</span></div>
-    <div><b>&Pi; &pi;</b><span>Pi</span></div>
-    <div><b>&Rho; &rho;</b><span>Rho</span></div>
-    <div><b>&Sigma; &sigma;</b><span>Sigma</span></div>
-    <div><b>&Tau; &tau;</b><span>Tau</span></div>
-    <div><b>&Upsilon; &upsilon;</b><span>Upsilon</span></div>
-    <div><b>&Phi; &phi;</b><span>Phi</span></div>
-    <div><b>&Chi; &chi;</b><span>Chi</span></div>
-    <div><b>&Psi; &psi;</b><span>Psi</span></div>
-    <div><b>&Omega; &omega;</b><span>Omega</span></div>
+    <div><b>&Alpha; &alpha;</b><span>Alpha</span><i>AL-fuh</i></div>
+    <div><b>&Beta; &beta;</b><span>Beta</span><i>BAY-tuh</i></div>
+    <div><b>&Gamma; &gamma;</b><span>Gamma</span><i>GAM-uh</i></div>
+    <div><b>&Delta; &delta;</b><span>Delta</span><i>DEL-tuh</i></div>
+    <div><b>&Epsilon; &epsilon;</b><span>Epsilon</span><i>EP-sih-lon</i></div>
+    <div><b>&Zeta; &zeta;</b><span>Zeta</span><i>ZAY-tuh</i></div>
+    <div><b>&Eta; &eta;</b><span>Eta</span><i>AY-tuh</i></div>
+    <div><b>&Theta; &theta;</b><span>Theta</span><i>THAY-tuh</i></div>
+    <div><b>&Iota; &iota;</b><span>Iota</span><i>eye-OH-tuh</i></div>
+    <div><b>&Kappa; &kappa;</b><span>Kappa</span><i>KAP-uh</i></div>
+    <div><b>&Lambda; &lambda;</b><span>Lambda</span><i>LAM-duh</i></div>
+    <div><b>&Mu; &mu;</b><span>Mu</span><i>myoo</i></div>
+    <div><b>&Nu; &nu;</b><span>Nu</span><i>noo</i></div>
+    <div><b>&Xi; &xi;</b><span>Xi</span><i>zye</i></div>
+    <div><b>&Omicron; &omicron;</b><span>Omicron</span><i>AH-mih-kron</i></div>
+    <div><b>&Pi; &pi;</b><span>Pi</span><i>pie</i></div>
+    <div><b>&Rho; &rho;</b><span>Rho</span><i>row</i></div>
+    <div><b>&Sigma; &sigma;</b><span>Sigma</span><i>SIG-muh</i></div>
+    <div><b>&Tau; &tau;</b><span>Tau</span><i>rhymes with how</i></div>
+    <div><b>&Upsilon; &upsilon;</b><span>Upsilon</span><i>UP-sih-lon</i></div>
+    <div><b>&Phi; &phi;</b><span>Phi</span><i>fye</i></div>
+    <div><b>&Chi; &chi;</b><span>Chi</span><i>kye</i></div>
+    <div><b>&Psi; &psi;</b><span>Psi</span><i>sigh</i></div>
+    <div><b>&Omega; &omega;</b><span>Omega</span><i>oh-MAY-guh</i></div>
   </div>
   <p class="quiet">Alpha and Omega, the Greek alphabet's first and last letters. The Greek letter &Psi; replaced N.</p>
-  <p class="src">Assigned at the October 14 touch base. Letter names are the standard 24-letter Greek alphabet.</p>
+  <p>The small word under each name is how US fraternities usually say it. Psi sounds like &ldquo;sigh,&rdquo; as in Kappa Alpha Psi. To learn the order, play <a href="practice.html#listen">Greek alphabet on repeat</a> on the Listen page, and drill the letters in <a href="#cards">Flash Cards</a> (Greek deck).</p>
+  <p class="src">Assigned at the October 14 touch base. Letter names are the standard 24-letter Greek alphabet; pronunciations follow common US fraternity usage.</p>
 </section>
 
 </div><!-- /guide -->
@@ -906,6 +975,15 @@ Los Angeles Alumni &ndash; Financial dues are payable at the beginning of each f
 
 <!-- ================= CHECKLIST ================= -->
 <div class="view" id="view-check">
+<section class="chapter" id="progress">
+  <div class="chapter-head"><h2>My Progress</h2></div>
+  <p class="quiet">Saved on this device. Nothing leaves it unless you connect your own Google Sheet below.</p>
+  <div class="prog" id="prog"></div>
+  <p id="prog-next"></p>
+  <details class="fold"><summary>Move your progress to another device</summary><div class="a">Copy a backup code here, then paste it on your other device and tap Restore. Restoring replaces that device&rsquo;s progress.<div class="backup"><button type="button" id="bk-copy">Copy backup code</button><button type="button" id="bk-restore">Restore from code</button></div><textarea class="bk-text" id="bk-text" rows="3" aria-label="Backup code" placeholder="Your backup code shows up here. Paste a code here to restore it."></textarea><span class="check-meta" id="bk-msg"></span></div></details>
+  <details class="fold"><summary>Send your progress to your own Google Sheet</summary><div class="a">If you keep a tracker in Google Sheets, make a Google Form with one short-answer question, link the form to your sheet, and paste the form&rsquo;s pre-filled link here. When you leave a study session, this page sends one line of counts and scores to that form: cards learned, sections studied, your streak, your last test score and your weakest decks. It never sends names, notes or answers. Connect each device once.<input type="url" id="sync-link" class="bk-text sync-in" placeholder="https://docs.google.com/forms/d/e/&hellip;/viewform?usp=pp_url&amp;entry.&hellip;" aria-label="Pre-filled Google Form link"><div class="backup"><button type="button" id="sync-connect">Connect</button><button type="button" id="sync-now" hidden>Send now</button><button type="button" id="sync-off" hidden>Disconnect</button></div><span class="check-meta" id="sync-state"></span> <span class="check-meta" id="sync-msg"></span></div></details>
+</section>
+
 <section class="chapter" id="packet">
   <div class="chapter-head"><h2>Application Packet</h2></div>
   <p class="quiet">Due within two weeks of the informational meeting</p>
@@ -952,7 +1030,7 @@ Los Angeles Alumni &ndash; Financial dues are payable at the beginning of each f
 </section>
 </div><!-- /check -->
 
-<footer>Sources: kappaalphapsi1911.com, wp1911.com, lakappas1938.com, stjude.org, the 87th Annual Black &amp; White Ball souvenir book, and emails and touch bases from the Los Angeles (CA) Alumni Chapter MTA (September 24 through November 11, 2026).<br>Works offline once loaded. Checklist and flash card progress save on this device.</footer>
+<footer>Sources: kappaalphapsi1911.com, wp1911.com, lakappas1938.com, stjude.org, the 87th Annual Black &amp; White Ball souvenir book, emails and touch bases from the Los Angeles (CA) Alumni Chapter MTA (September 24 through December 9, 2026), and the chapter&rsquo;s emails and Facebook page.<br>Works offline once loaded. Your progress saves on this device; My Progress has a backup code to move it.</footer>
 
 </div><!-- /col -->
 </main>
@@ -965,6 +1043,7 @@ Los Angeles Alumni &ndash; Financial dues are payable at the beginning of each f
   <a href="game.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.8 21.2 12 12 21.2 2.8 12z"/><path d="M10.2 9.2v5.6l4.6-2.8z" fill="currentColor" stroke="none"/></svg>Play</a>
 </nav>
 
+<script src="sync.js"></script>
 <script>
 (function(){
 'use strict';
@@ -988,7 +1067,7 @@ var isDesktop=function(){return window.matchMedia('(min-width:900px)').matches};
 if(!isDesktop()){
   var h=location.hash.replace('#','');
   var start=store.get(VKEY)||'guide';
-  if(h==='cards')start='cards';else if(h==='packet'||h==='aspirants')start='check';else if(h)start='guide';
+  if(h==='cards')start='cards';else if(h==='packet'||h==='aspirants'||h==='progress')start='check';else if(h)start='guide';
   setView(start,false);
 }
 window.matchMedia('(min-width:900px)').addEventListener('change',function(e){
@@ -1000,7 +1079,7 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a){
   a.addEventListener('click',function(){
     if(isDesktop())return;
     var id=a.getAttribute('href').slice(1);
-    var v=(id==='cards')?'cards':(id==='packet'||id==='aspirants')?'check':'guide';
+    var v=(id==='cards')?'cards':(id==='packet'||id==='aspirants'||id==='progress')?'check':'guide';
     if(!views[v].classList.contains('active'))setView(v,false);
   });
 });
@@ -1043,7 +1122,7 @@ document.querySelectorAll('ul.check').forEach(function(ul){
 });
 
 /* ---------- flash cards ---------- */
-var DECKS=[['all','All'],['history','History'],['founders','Founders'],['national','Fraternity'],['province','Province'],['chapter','LA Alumni'],['programs','Programs'],['greek','Greek'],['mta','Spring 2027']];
+var DECKS=[['all','All'],['history','History'],['founders','Founders'],['national','Fraternity'],['province','Province'],['chapter','LA Alumni'],['members','Members'],['programs','Programs'],['greek','Greek'],['mta','Spring 2027']];
 var FC=[
 ['history','Founding','Founded on January 5th, 1911 on the campus of Indiana University in Bloomington, Indiana\n10 Founders\nColors – Crimson & Cream'],
 ['history','Alpha Omega → Kappa Alpha Nu → Kappa Alpha Psi','The group was first called Alpha Omega while its formation continued.\nOn January 5, 1911, the fraternity was originally known as Kappa Alpha Nu.\nThe Greek letter Ψ replaced N. The name was officially changed to Kappa Alpha Psi on a resolution adopted at the Grand Chapter Meeting in December 1914. This change became effective on April 15, 1915.'],
@@ -1089,12 +1168,37 @@ var FC=[
 ['greek','Greek Alphabet 7–12','Η η Eta\nΘ θ Theta\nΙ ι Iota\nΚ κ Kappa\nΛ λ Lambda\nΜ μ Mu'],
 ['greek','Greek Alphabet 13–18','Ν ν Nu\nΞ ξ Xi\nΟ ο Omicron\nΠ π Pi\nΡ ρ Rho\nΣ σ Sigma'],
 ['greek','Greek Alphabet 19–24','Τ τ Tau\nΥ υ Upsilon\nΦ φ Phi\nΧ χ Chi\nΨ ψ Psi\nΩ ω Omega'],
+['greek','Α α','Alpha\nSay it: AL-fuh\nLetter 1 of 24'],
+['greek','Β β','Beta\nSay it: BAY-tuh\nLetter 2 of 24'],
+['greek','Γ γ','Gamma\nSay it: GAM-uh\nLetter 3 of 24'],
+['greek','Δ δ','Delta\nSay it: DEL-tuh\nLetter 4 of 24'],
+['greek','Ε ε','Epsilon\nSay it: EP-sih-lon\nLetter 5 of 24'],
+['greek','Ζ ζ','Zeta\nSay it: ZAY-tuh\nLetter 6 of 24'],
+['greek','Η η','Eta\nSay it: AY-tuh\nLetter 7 of 24'],
+['greek','Θ θ','Theta\nSay it: THAY-tuh\nLetter 8 of 24'],
+['greek','Ι ι','Iota\nSay it: eye-OH-tuh\nLetter 9 of 24'],
+['greek','Κ κ','Kappa\nSay it: KAP-uh\nLetter 10 of 24'],
+['greek','Λ λ','Lambda\nSay it: LAM-duh\nLetter 11 of 24'],
+['greek','Μ μ','Mu\nSay it: myoo\nLetter 12 of 24'],
+['greek','Ν ν','Nu\nSay it: noo\nLetter 13 of 24'],
+['greek','Ξ ξ','Xi\nSay it: zye\nLetter 14 of 24'],
+['greek','Ο ο','Omicron\nSay it: AH-mih-kron\nLetter 15 of 24'],
+['greek','Π π','Pi\nSay it: pie\nLetter 16 of 24'],
+['greek','Ρ ρ','Rho\nSay it: row\nLetter 17 of 24'],
+['greek','Σ σ','Sigma\nSay it: SIG-muh\nLetter 18 of 24'],
+['greek','Τ τ','Tau\nSay it: rhymes with how\nLetter 19 of 24'],
+['greek','Υ υ','Upsilon\nSay it: UP-sih-lon\nLetter 20 of 24'],
+['greek','Φ φ','Phi\nSay it: fye\nLetter 21 of 24'],
+['greek','Χ χ','Chi\nSay it: kye\nLetter 22 of 24'],
+['greek','Ψ ψ','Psi\nSounds like “sigh,” as in Kappa Alpha Psi\nLetter 23 of 24'],
+['greek','Ω ω','Omega\nSay it: oh-MAY-guh\nLetter 24 of 24'],
 ['mta','MTA – three principles','Everything is voluntary. The decision is always yours.\nMembership is earned, not given. Showing up benefits you.\nRelationships matter. Brothers will not vouch or vote for someone they have never met.'],
 ['mta','Membership Requirements','Bachelor\'s degree (four-year degree) from an accredited college or university recognized by the U.S. Department of Education\nGood moral character\nOfficial transcripts – two sealed + one digital\n2x2 passport photo in shirt, tie, and jacket, within two weeks of the informational meeting\nVoter registration verification\nFive letters of recommendation'],
 ['mta','Letters of Recommendation','Three (3) letters from current financial members in good standing – financial on all three levels (Grand, Province, and Local Chapter) – with a verifiable Kappa Alpha Psi membership number\nTwo (2) signed letters from community sponsors on their official letterhead or corporate stationery'],
 ['mta','The three levels','Grand Chapter, Province, and Chapter\nYou will not show as financial until you are financial on all three levels\nFraternal year begins October 1'],
 ['mta','The test','100 questions – 70% to pass\nFounders and their occupations, the Greek alphabet, and the organization\'s history\nThe three levels: Grand Chapter, Western Province, Los Angeles Alumni\nDocuments due within two weeks of the informational meeting'],
-['mta','Fees','Application Fee, Membership Intake Fees, and any Additional Fees will be discussed at the Spring 2027 informational meeting.'],
+['mta','Fees','Application Fee, Membership Intake Fees, and any Additional Fees will be discussed at the Spring 2027 informational meeting.\nThe MTA has said about $5,100 to $5,200, not negotiable, due within 48 hours of a yes vote (November 25).'],
+['mta','From the touch bases','A yes vote for the MTA takes 75% of the members voting\nNo errands, chores or labor for members outside planned events. Check with Mr. Holmes, Mr. Mayberry or Mr. Black first\nYour Zoom name must match your application\nDon\'t carry yourself like a member before you are one'],
 ['mta','Mandatory for new members','Western Province Council – Oakland, second week of April 2027\n88th Grand Chapter Meeting (Conclave) – Baltimore, 2027'],
 ['chapter','Chapter history (souvenir book)','Roots in the early 1920s: brothers educated in the South and East, plus Upsilon initiates at UCLA and USC\nThe book says officially chartered December 1923 (the chapter site and the province say August 8, 1938)\n1934: first alumni chapter in the newly defined Western Province, with Edgar J. Johnson as its first Province Polemarch (the province list shows him as No. 9, 1938)\n“The Jewel of the West”'],
 ['chapter','The first Kappa Kastle','Dedicated July 22, 1951\n2104 South Harvard Boulevard, West Adams\nUnder Polemarch Robert F. Greene (1948–1964)\nToday’s Kastle: 1846 S. Crenshaw Boulevard'],
@@ -1106,6 +1210,47 @@ var FC=[
 ['chapter','Los Angeles Alumni Chapter Foundation','The chapter’s charitable arm, and its official charitable partner since 2010\nPresident: John Bowman, Jr.\nScholarships, educational enrichment, financial literacy, career exploration, leadership development'],
 ['chapter','Past Polemarchs (recent)','Current: Gregory Black\n2023–2026 Brent Tilley\n2019–2023 Derek Hamilton\n2014–2017 John Bowman, Jr. (also 1999–2001)\n2011–2014 James Batiste, Jr.\n2008–2011 Leonard C. Ricks, III\n2007–2008 Damon M. Brown\n2004–2007 Carlton W. Blanton (also 1976–1978)'],
 ['chapter','Early Polemarchs','1923–1929 Dr. William Burlin Humphrey (first on the list)\n1929–1931 Dr. William E. Bailey\n1931–1932 Dr. Edgar J. Johnson\n1933–1938 Norman O. Houston\n1948–1964 Robert F. Greene\n1964–1967 Edgar H. Bishop\n1967–1969 Randall C. Bacon'],
+['chapter','Chapter events through the year','January: J5 Founders’ Day celebration\nJune: Tom Bradley Invitational Golf Tournament\nAugust 1: Fish Fry; late August: Jazz & R&B Festival, both at the Kastle\nNovember: Black & White Ball'],
+['chapter','Tom Bradley Invitational Golf Tournament','Hosted by the Los Angeles Alumni Chapter Foundation\n16th annual: June 15, 2026, Calabasas Country Club'],
+['chapter','Annual Fish Fry','At the Kappa Kastle each August\nNearly 500 meals served on August 1, 2026'],
+['chapter','Legacy Plaza Brick Campaign','A $350 engraved brick placed at the Kappa Kastle'],
+['chapter','Senior Kappa Committee','Chairman: Brother Delmont Neal\nRuns the annual blanket drive and the May Health Symposium with NAMI Urban Los Angeles'],
+['chapter','Robert L. Harris Polemarch’s Award','Won by Marcellus Mayberry (Spring 2022) in March 2025, for outstanding service to the Western Province\nNamed after the 27th Grand Polemarch'],
+['chapter','Spring 2026 informational meeting','Saturday, January 31, 2026, 5 to 7 PM at the Kappa Kastle\nFor verifiable graduates of accredited four-year colleges and universities\nBusiness attire required'],
+["members", "Rhen C. Bass, CPA", "Lifetime Achievement Award, 2007\nInitiated: Delta Nu, 1974"],
+["members", "James Batiste, Jr.", "Past Polemarch, 2011–2014\nInitiated: Los Angeles Alumni, 2005"],
+["members", "Steven E. Bayne", "Vice Polemarch\nInitiated: Beta Chi, 1979"],
+["members", "A. Ron Berryman", "Lifetime Achievement Award, 2011\nInitiated: Upsilon, 1961"],
+["members", "Gregory Black", "Polemarch\nWestern Province Keeper of Exchequer\nBall committee\nInitiated: Alpha Theta, 1977"],
+["members", "Carlton W. Blanton", "Past Polemarch, 1976–1978 and 2004–2007\nInitiated: Upsilon, 1960"],
+["members", "Quincy Booth, Esq.", "Ball committee\nInitiated: Los Angeles Alumni, 2026"],
+["members", "John Bowman, Jr.", "LA Alumni Chapter Foundation President\npast Polemarch, 1999–2001 and 2014–2017\nLifetime Achievement Award, 2016\nBall committee\nInitiated: Delta Kappa, 1966"],
+["members", "Frederick Braggs", "Keeper of Exchequer\nBall committee\nInitiated: Los Angeles Alumni, 2024"],
+["members", "Damon M. Brown", "Past Polemarch, 2007–2008"],
+["members", "Gilbert D. Brown, III", "Past Polemarch, 1990–1993\n28th Western Province Polemarch, 2014–2019\nBall committee\nInitiated: Delta Theta, 1969"],
+["members", "Dr. Kyndall Brown", "2026 Dr. Theodore T. Alexander, Jr. Lifetime Achievement Award\nformer Kappa League Director\nInitiated: Beta Gamma, 1980"],
+["members", "Sinclair T. Dickerson", "Board Member\nBall committee\nInitiated: Los Angeles Alumni, 2007"],
+["members", "Alphonse Edwards", "Past Polemarch, 1998–1999\nLifetime Achievement Award, 1998\nInitiated: Alpha Sigma, 1958"],
+["members", "William F. Ellis", "Past Polemarch, 1980–1982"],
+["members", "Dr. Robert H. Farrar", "Board Member\nBall committee\nInitiated: Los Angeles Alumni, 2006"],
+["members", "Shannon Faulk", "87th Ball co-chair\nLifetime Achievement Award, 2024\nInitiated: Gamma Alpha, 1986"],
+["members", "Eric A. Fitzpatrick, Sr.", "Strategus\nInitiated: Los Angeles Alumni, 2022"],
+["members", "Marques Gunn", "Reporter\nInitiated: Los Angeles Alumni, 2024"],
+["members", "Alvin M. Hall, Esq.", "Lifetime Achievement Award, 2025\nInitiated: Upsilon, 1973"],
+["members", "Derek L. Hamilton, Sr.", "House Director\npast Polemarch, 2019–2023\n87th Ball co-chair\nLifetime Achievement Award, 2023\nInitiated: Los Angeles Alumni, 2010"],
+["members", "Cornelius Harrington", "Ball committee\nInitiated: Los Angeles Alumni, 2024"],
+["members", "Dr. Chris E. Henderson", "Assistant Keeper of Records\nInitiated: Los Angeles Alumni, Spring 2024"],
+["members", "Darryll Holmes", "MTA Chairman\nWestern Province Reporter\nBall committee\nInitiated: Los Angeles Alumni, 2013"],
+["members", "Robert Joiner", "Lieutenant Strategus\n87th Ball co-chair\nInitiated: Los Angeles Alumni, 2024"],
+["members", "Kevin D. Kinsey", "25th Western Province Polemarch, 1995–2001\nInitiated: Upsilon, 1981"],
+["members", "Terrance Lark", "Historian"],
+["members", "Keith Lewis", "Keeper of Records\nBall committee\nInitiated: Los Angeles Alumni, 2024"],
+["members", "Frank Matthews", "Board Member\nInitiated: Beta Phi, 1975"],
+["members", "Marcellus Mayberry", "MTA Co-Chairman\nBall committee\nInitiated: Los Angeles Alumni, 2022"],
+["members", "Delmont Neal", "Ball committee\nInitiated: Epsilon Zeta, 1969"],
+["members", "Leonard C. Ricks, III", "Past Polemarch, 2008–2011\nLifetime Achievement Award, 2017\nInitiated: Stamford, 2000"],
+["members", "F. Brent Tilley", "Past Polemarch, 2023–2026\n87th Ball co-chair\nInitiated: Los Angeles Alumni, 1998"],
+["members", "Gary Wiggins", "Ball committee"],
 ['programs','St. Jude Children’s Research Hospital','Kappa’s national philanthropic partner\nSupported since 2003, more than $3.1 million raised\n2024 goal: $2 million more over three years\nSt. Jude Sunday of Hope and the St. Jude Walk each September\nLA Alumni runs its own St. Jude fundraiser']
 ];
 /* Spaced repetition. Each card keeps a box (0-5) and a due time, keyed by deck and front,
@@ -1315,7 +1460,7 @@ function buildUnits(){
   units=[];
   [].forEach.call(document.querySelectorAll('#view-guide section.chapter'),function(sec){
     var h=sec.querySelector('.chapter-head h2'),name=h?txt(h):'';
-    var body=[].filter.call(sec.children,function(el){return !el.matches('.chapter-head,details,.founders,.src,.timeline')});
+    var body=[].filter.call(sec.children,function(el){return !el.matches('.chapter-head,details,.founders,.src,.timeline,.studied-row')});
     var bt=body.map(txt).join(' ');
     if(bt)units.push({sec:name,title:name,text:bt,el:sec,parts:body});
     [].forEach.call(sec.querySelectorAll('.timeline li'),function(li){
@@ -1440,9 +1585,128 @@ function ring(){
   r.setAttribute('stroke-dasharray',(circ*pct/100).toFixed(1)+' 999');
   $('ring-pct').textContent=pct+'%';
   var done=document.querySelectorAll('ul.check input:checked').length,all=document.querySelectorAll('ul.check input').length;
-  $('ring-sub').textContent=n+' of '+FC.length+' cards learned, '+done+' of '+all+' tasks done';
+  $('ring-sub').textContent=n+' of '+FC.length+' cards learned, '+done+' of '+all+' tasks done, '+studiedCount()+' of '+(guideSecs?guideSecs.length:0)+' sections studied';
+  progress();
 }
-rebuild();checkMeta();
+/* ---------- studied sections, My Progress, backup and tracker sync ---------- */
+var STKEY='mta.studied.v1';
+var studied=store.get(STKEY);if(!studied||typeof studied!=='object')studied={};
+var guideSecs=[].slice.call(document.querySelectorAll('#view-guide section.chapter')).filter(function(s){return !!s.id});
+function studiedCount(){if(!guideSecs)return 0;var n=0;guideSecs.forEach(function(s){if(studied[s.id])n++});return n}
+function secTitle(s){var h=s.querySelector('.chapter-head h2');return h?h.textContent:s.id}
+function escH(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fmtDay(t){try{return new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric'})}catch(e){return ''}}
+function markLinks(){links.forEach(function(a){var id=(a.getAttribute('href')||'').replace(/^#/,'');a.classList.toggle('done',!!studied[id])})}
+guideSecs.forEach(function(sec){
+  var row=document.createElement('p');row.className='studied-row';
+  var b=document.createElement('button');b.type='button';b.className='studied';
+  function paint(){var on=!!studied[sec.id];b.setAttribute('aria-pressed',String(on));b.textContent=on?'Studied \u2713':'Mark as studied'}
+  paint();
+  b.addEventListener('click',function(){
+    if(studied[sec.id])delete studied[sec.id];else studied[sec.id]=Date.now();
+    store.set(STKEY,studied);paint();markLinks();ring();
+    if(window.MTASync)MTASync.tick();
+  });
+  row.appendChild(b);
+  var src=null;for(var i=0;i<sec.children.length;i++){if(sec.children[i].matches('p.src'))src=sec.children[i]}
+  if(src)sec.insertBefore(row,src);else sec.appendChild(row);
+});
+function deckStats(){
+  var out=[];
+  DECKS.forEach(function(d){
+    if(d[0]==='all')return;
+    var tot=0,n=0;
+    for(var i=0;i<FC.length;i++)if(FC[i][0]===d[0]){tot++;if(isLearned(i))n++}
+    if(tot)out.push({id:d[0],name:d[1],n:n,tot:tot,pct:Math.round(n/tot*100)});
+  });
+  return out;
+}
+function progress(){
+  if(!guideSecs)return;
+  var ds=deckStats(),learned=learnedTotal();
+  var done=document.querySelectorAll('ul.check input:checked').length,all=document.querySelectorAll('ul.check input').length;
+  var meta={learned:learned,total:FC.length,sections:guideSecs.length,studied:studiedCount(),tasks:all,tasksDone:done,decks:{}};
+  ds.forEach(function(d){meta.decks[d.name]=[d.n,d.tot]});
+  store.set('mta.meta.v1',meta);
+  var el=$('prog');if(!el)return;
+  var P=store.get('mta.practice.v1')||{},tests=Array.isArray(P.tests)?P.tests:[],last=tests[tests.length-1];
+  var S=window.MTASync,streak=S?S.streak():0,week=S?S.lastWeek():0;
+  var weak=ds.slice().sort(function(a,b){return a.pct-b.pct||b.tot-a.tot})[0];
+  var tiles=[
+    [learned+' / '+FC.length,'flash cards learned'],
+    [studiedCount()+' / '+guideSecs.length,'guide sections marked studied'],
+    [done+' / '+all,'checklist tasks done'],
+    [streak+(streak===1?' day':' days'),'study streak ('+week+' of the last 7 days)'],
+    [last?last.pct+'%':'None yet',last?'last practice test, '+fmtDay(last.t):'practice tests taken'],
+    [weak?weak.name:'None',weak?'weakest deck, '+weak.pct+'% learned':'weakest deck']
+  ];
+  el.innerHTML=tiles.map(function(t){return '<div><b>'+escH(t[0])+'</b><span>'+escH(t[1])+'</span></div>'}).join('');
+  var nx=$('prog-next');
+  if(nx){
+    var next=null;for(var i=0;i<guideSecs.length;i++)if(!studied[guideSecs[i].id]){next=guideSecs[i];break}
+    var due=dueTotal(),parts=[];
+    if(next)parts.push('Next section to study: <a href="#'+next.id+'" class="prog-go">'+escH(secTitle(next))+'</a>.');
+    if(due)parts.push(due+(due===1?' card is':' cards are')+' due in <a href="#cards" class="prog-go">Flash Cards</a>.');
+    nx.innerHTML=parts.join(' ')||'Every section is marked studied. Keep reviewing your cards.';
+  }
+  syncPaint();
+}
+(function(){var nx=$('prog-next');if(!nx)return;nx.addEventListener('click',function(e){
+  var a=e.target.closest?e.target.closest('a.prog-go'):null;if(!a||isDesktop())return;
+  var id=a.getAttribute('href').slice(1);setView(id==='cards'?'cards':'guide',false);
+})})();
+
+/* backup code: every mta.* key except the device's activity marker */
+function backupCode(){
+  var o={};
+  for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('mta.')===0&&k!=='mta.sig.v1')o[k]=localStorage.getItem(k)}
+  return 'MTA1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+}
+function restoreCode(code){
+  var m=/^\s*MTA1:([A-Za-z0-9+\/=\s]+)\s*$/.exec(code||'');if(!m)return false;
+  var o;try{o=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/\s+/g,'')))))}catch(e){return false}
+  if(!o||typeof o!=='object')return false;
+  var ks=Object.keys(o).filter(function(k){return k.indexOf('mta.')===0&&typeof o[k]==='string'});
+  if(!ks.length)return false;
+  var rm=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('mta.')===0&&k!=='mta.sig.v1')rm.push(k)}
+  try{rm.forEach(function(k){localStorage.removeItem(k)});ks.forEach(function(k){localStorage.setItem(k,o[k])})}catch(e){return false}
+  if(window.MTASync)MTASync.rebase();
+  return true;
+}
+(function(){
+  var copy=$('bk-copy'),rest=$('bk-restore'),ta=$('bk-text'),msg=$('bk-msg');if(!copy||!rest||!ta)return;
+  copy.addEventListener('click',function(){
+    var c=backupCode();ta.value=c;ta.select();
+    var done=function(){msg.textContent='Copied. Paste it on your other device and tap Restore.'};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(c).then(done,function(){msg.textContent='Select the code above and copy it.'});
+    else{try{document.execCommand('copy');done()}catch(e){msg.textContent='Select the code above and copy it.'}}
+  });
+  rest.addEventListener('click',function(){
+    var v=ta.value;
+    if(!/^\s*MTA1:/.test(v)){msg.textContent='Paste a backup code that starts with MTA1: first.';return}
+    if(!window.confirm('Replace the progress on this device with the backup?'))return;
+    if(restoreCode(v)){msg.textContent='Restored. Reloading…';setTimeout(function(){location.reload()},400)}
+    else msg.textContent='That code didn\u2019t work. Copy it again from the other device.';
+  });
+})();
+
+/* send progress to your own Google Sheet through a Google Form you own */
+function syncPaint(){
+  var st=$('sync-state'),con=$('sync-connect'),now=$('sync-now'),off=$('sync-off'),inp=$('sync-link');if(!st||!window.MTASync)return;
+  var s=MTASync.status();
+  st.textContent=s.connected?('Connected on this device. '+(s.last?'Last sent '+new Date(s.last).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+'.':'Nothing sent yet.')):'Not connected on this device.';
+  con.hidden=s.connected;inp.hidden=s.connected;now.hidden=!s.connected;off.hidden=!s.connected;
+}
+(function(){
+  var con=$('sync-connect'),now=$('sync-now'),off=$('sync-off'),inp=$('sync-link'),msg=$('sync-msg');if(!con||!window.MTASync)return;
+  con.addEventListener('click',function(){
+    if(MTASync.connect(inp.value)){inp.value='';msg.textContent='Connected. Your progress goes out when you leave the page.';MTASync.send(true);syncPaint()}
+    else msg.textContent='Paste the full pre-filled link from Google Forms. It has /forms/d/e/ and entry. in it.';
+  });
+  now.addEventListener('click',function(){progress();msg.textContent=MTASync.send(true)?'Sent.':'Couldn\u2019t send. Check your connection.';syncPaint()});
+  off.addEventListener('click',function(){MTASync.disconnect();msg.textContent='Disconnected on this device.';syncPaint()});
+})();
+rebuild();checkMeta();markLinks();progress();
 
 /* ---------- offline ---------- */
 if('serviceWorker' in navigator&&location.protocol==='https:'){

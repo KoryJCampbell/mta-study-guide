@@ -1,11 +1,11 @@
-# Builds the "Founders on repeat" and "Quick facts" recordings for the Listen tab.
+# Builds the "Founders on repeat", "Quick facts" and "Greek alphabet on repeat" recordings for the Listen tab.
 # Same voice and settings as facts.mp3 and quiz.mp3 (Kokoro af_heart, 0.95x, 24 kHz, 64k mono MP3).
 #
 #   pip install kokoro-onnx==0.6.1 soundfile
 #   models: github.com/thewh1teagle/kokoro-onnx/releases (model-files-v1.0)
 #   python3 tools/audio/build_extras.py --models /path/to/models [--cache /path/to/cache]
 #
-# Writes audio/founders.mp3 and audio/quickfacts.mp3 and merges both into audio/tracks.json.
+# Writes audio/founders.mp3, audio/quickfacts.mp3 and audio/greek.mp3 and merges them into audio/tracks.json.
 # Everything here comes from the public guide (index.html). Numbers are written out so they read cleanly.
 import argparse, hashlib, json, os, subprocess, sys
 import numpy as np
@@ -148,6 +148,34 @@ QUICK_REC = {
 for c in QUICK_REC['chapters']:
     c.update(gap=0.6, pass_gap=0.0, passes=1)
 
+# Greek alphabet on repeat. Letter names are said the way US fraternities usually say them
+# (Eta as AY-tuh, Mu as myoo, Psi as sigh), so the phoneme fixes below apply to this recording only.
+LETTERS = GREEK.rstrip('.').split(', ')
+NUM_WORDS = ['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve',
+             'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen', 'Twenty',
+             'Twenty-one', 'Twenty-two', 'Twenty-three', 'Twenty-four']
+GREEK_FIX = {'ˈiːɾə': 'ˈeɪɾə', 'mˈuː': 'mjˈuː'}
+GREEK_REC = {
+    'id': 'greek', 'title': 'Greek alphabet on repeat', 'src': 'audio/greek.mp3', 'fix': GREEK_FIX,
+    'chapters': [
+        {'id': 'gr-order', 'title': 'In order', 'say': 'The Greek alphabet, in order.',
+         'items': [l + '.' for l in LETTERS], 'gap': 0.45, 'pass_gap': 2.2, 'passes': 5},
+        {'id': 'gr-threes', 'title': 'In threes', 'say': 'In groups of three.',
+         'items': [', '.join(LETTERS[i:i + 3]) + '.' for i in range(0, 24, 3)], 'gap': 1.1, 'pass_gap': 2.2, 'passes': 3},
+        {'id': 'gr-numbered', 'title': 'By number', 'say': 'By number.',
+         'items': [f'{NUM_WORDS[i]}, {l}.' for i, l in enumerate(LETTERS)], 'gap': 0.7, 'pass_gap': 2.2, 'passes': 2},
+        {'id': 'gr-next', 'title': 'What comes next', 'say': 'What comes next? Say it before you hear it.',
+         'items': [(f'After {LETTERS[i]}...', LETTERS[i + 1] + '.', 2.2) for i in range(23)], 'gap': 1.0, 'pass_gap': 0.0, 'passes': 1},
+        {'id': 'gr-back', 'title': 'Backwards', 'say': 'Backwards, from Omega.',
+         'items': [l + '.' for l in reversed(LETTERS)], 'gap': 0.5, 'pass_gap': 2.2, 'passes': 2},
+        {'id': 'gr-name', 'title': 'Kappa Alpha Psi', 'say': 'The letters in Kappa Alpha Psi.',
+         'items': ['Kappa is letter ten.', 'Alpha is letter one.', 'Psi is letter twenty-three.',
+                   'The Greek letter Psi replaced Nu in the name.'], 'gap': 0.9, 'pass_gap': 2.2, 'passes': 2},
+        {'id': 'gr-final', 'title': 'Once more, in order', 'say': 'Once more, in order.',
+         'items': [GREEK], 'gap': 0.0, 'pass_gap': 2.5, 'passes': 3},
+    ],
+}
+
 TITLE_GAP, CHAPTER_GAP = 0.7, 2.0
 
 
@@ -155,15 +183,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--models', required=True)
     ap.add_argument('--cache', default=os.path.join(ROOT, '.tts-cache'))
-    ap.add_argument('--only', choices=['founders', 'quickfacts'])
+    ap.add_argument('--only', choices=['founders', 'quickfacts', 'greek'])
     a = ap.parse_args()
     from kokoro_onnx import Kokoro
     k = Kokoro(os.path.join(a.models, 'kokoro-v1.0.onnx'), os.path.join(a.models, 'voices-v1.0.bin'))
     os.makedirs(a.cache, exist_ok=True)
 
-    def say(text):
+    def say(text, fix=None):
         ph = k.tokenizer.phonemize(text, 'en-us')
-        for bad, good in PHONE_FIX.items():
+        for bad, good in list(PHONE_FIX.items()) + list((fix or {}).items()):
             ph = ph.replace(bad, good)
         key = hashlib.sha1(f'{VOICE}|{SPEED}|{ph}'.encode()).hexdigest()
         path = os.path.join(a.cache, key + '.npy')
@@ -178,19 +206,23 @@ def main():
     sil = lambda s: np.zeros(int(round(s * SR)), dtype=np.float32)
     manifest_path = os.path.join(ROOT, 'audio', 'tracks.json')
     m = json.load(open(manifest_path))
-    for rec in (QUICK_REC, FOUNDERS_REC):
+    for rec in (QUICK_REC, FOUNDERS_REC, GREEK_REC):
         if a.only and rec['id'] != a.only:
             continue
+        fix = rec.get('fix')
         parts, pos, chapters = [], 0, []
         def add(x):
             nonlocal pos
             parts.append(x); pos += len(x)
         for c in rec['chapters']:
             start = pos / SR
-            add(say(c['say'])); add(sil(TITLE_GAP))
+            add(say(c['say'], fix)); add(sil(TITLE_GAP))
             for p in range(c['passes']):
                 for i, it in enumerate(c['items']):
-                    add(say(it))
+                    if isinstance(it, tuple):  # (prompt, answer, pause before the answer)
+                        add(say(it[0], fix)); add(sil(it[2])); add(say(it[1], fix))
+                    else:
+                        add(say(it, fix))
                     if i < len(c['items']) - 1:
                         add(sil(c['gap']))
                 if p < c['passes'] - 1:
@@ -212,7 +244,7 @@ def main():
         m['files'] = [f for f in m['files'] if f['id'] != rec['id']]
         m['files'].append(info)
         print(f"{rec['id']}: {dur / 60:.1f} min, {info['bytes'] / 1e6:.1f} MB", flush=True)
-    order = ['facts', 'quickfacts', 'founders', 'quiz']
+    order = ['facts', 'quickfacts', 'founders', 'greek', 'quiz']
     m['files'].sort(key=lambda f: order.index(f['id']) if f['id'] in order else 99)
     json.dump(m, open(manifest_path, "w"), indent=1)
 

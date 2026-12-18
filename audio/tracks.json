@@ -143,6 +143,57 @@
    ]
   },
   {
+   "id": "greek",
+   "title": "Greek alphabet on repeat",
+   "src": "audio/greek.mp3",
+   "duration": 578.86,
+   "bytes": 4631085,
+   "chapters": [
+    {
+     "id": "gr-order",
+     "title": "In order",
+     "start": 0.0,
+     "end": 159.17
+    },
+    {
+     "id": "gr-threes",
+     "title": "In threes",
+     "start": 161.17,
+     "end": 226.3
+    },
+    {
+     "id": "gr-numbered",
+     "title": "By number",
+     "start": 228.3,
+     "end": 320.04
+    },
+    {
+     "id": "gr-next",
+     "title": "What comes next",
+     "start": 322.04,
+     "end": 440.93
+    },
+    {
+     "id": "gr-back",
+     "title": "Backwards",
+     "start": 442.93,
+     "end": 508.85
+    },
+    {
+     "id": "gr-name",
+     "title": "Kappa Alpha Psi",
+     "start": 510.85,
+     "end": 534.42
+    },
+    {
+     "id": "gr-final",
+     "title": "Once more, in order",
+     "start": 536.42,
+     "end": 576.79
+    }
+   ]
+  },
+  {
    "src": "audio/quiz.mp3",
    "duration": 2258.06,
    "bytes": 18064809,
